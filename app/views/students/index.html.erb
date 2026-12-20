@@ -1,0 +1,37 @@
+<% content_for(:title, "Students") %>
+
+<div class="page-heading">
+  <h1>Students</h1>
+  <%= link_to "Add Student", new_student_path, class: "button" %>
+</div>
+
+<% if @students.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Course</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @students.each do |student| %>
+        <tr>
+          <td><%= link_to student.name, student %></td>
+          <td><%= student.email %></td>
+          <td><%= student.phone %></td>
+          <td><%= student.course %></td>
+          <td class="actions">
+            <%= link_to "View", student %>
+            <%= link_to "Edit", edit_student_path(student) %>
+            <%= button_to "Delete", student, method: :delete, class: "link-button danger", form: { data: { turbo_confirm: "Delete this student?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty">No students yet. Add the first one.</p>
+<% end %>

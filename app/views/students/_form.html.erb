@@ -1,0 +1,25 @@
+<%= form_with model: student, class: "form-card" do |form| %>
+  <%= render "shared/errors", record: student %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :phone %>
+    <%= form.telephone_field :phone, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :course %>
+    <%= form.text_field :course, required: true %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

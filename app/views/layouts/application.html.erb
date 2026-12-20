@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= content_for(:title) || "Student Management" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f3fb;
+      color: #292344;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      background: linear-gradient(120deg, #24164f, #493092, #35216f);
+      color: white;
+      padding: 0 35px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 7px 25px rgba(39, 24, 89, .2);
+    }
+
+    .header-inner {
+      max-width: 1450px;
+      margin: auto;
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* BRAND */
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #a78bfa, #7651db);
+      box-shadow: 0 5px 0 #37216e,
+                  0 9px 18px rgba(0,0,0,.2);
+      font-size: 21px;
+    }
+
+    .brand span {
+      color: #bba6ff;
+    }
+
+    /* NAVIGATION */
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-link {
+      color: #e9e3ff;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,.14);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-add {
+      background: linear-gradient(135deg, #9472f2, #704bd0);
+      color: white;
+      box-shadow: 0 4px 0 #493092;
+    }
+
+    .nav-add:hover {
+      background: #a083f5;
+      color: white;
+    }
+
+    /* USER PROFILE */
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 13px;
+      margin-left: 10px;
+      border: 1px solid rgba(255,255,255,.17);
+      background: rgba(255,255,255,.09);
+      border-radius: 12px;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: #c4b5fd;
+      color: #39216f;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+
+    .user-email {
+      font-size: 12px;
+      color: white;
+      max-width: 170px;
+      overflow-wrap: anywhere;
+    }
+
+    /* LOGOUT */
+
+    .logout-form {
+      margin: 0;
+    }
+
+    .logout-btn {
+      padding: 10px 15px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .logout-btn:hover {
+      background: #ef476f;
+      border-color: #ef476f;
+      transform: translateY(-2px);
+    }
+
+    /* MAIN CONTENT */
+
+    .main-container {
+      max-width: 1450px;
+      min-height: calc(100vh - 150px);
+      margin: auto;
+      padding: 35px;
+    }
+
+    /* FLASH MESSAGES */
+
+    .flash {
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin: 0 0 22px;
+      font-size: 13px;
+      font-weight: 600;
+      animation: slideDown .35s ease;
+    }
+
+    .notice {
+      background: #e4f9ee;
+      color: #16834c;
+      border: 1px solid #b9edce;
+      box-shadow: 0 4px 12px rgba(22,131,76,.05);
+    }
+
+    .alert {
+      background: #fff0f1;
+      color: #c03952;
+      border: 1px solid #ffd2d8;
+      box-shadow: 0 4px 12px rgba(192,57,82,.05);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 20px 35px;
+      background: white;
+      border-top: 1px solid #ebe8f4;
+    }
+
+    .footer-inner {
+      max-width: 1450px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      color: #9692a9;
+      font-size: 12px;
+    }
+
+    .footer-inner strong {
+      color: #7152c4;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 900px) {
+      .site-header {
+        padding: 15px 20px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .header-nav {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .user-profile {
+        margin-left: 0;
+      }
+
+      .main-container {
+        padding: 25px 18px;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .brand {
+        font-size: 18px;
+      }
+
+      .header-nav {
+        gap: 5px;
+      }
+
+      .nav-link {
+        padding: 9px 11px;
+        font-size: 12px;
+      }
+
+      .user-profile {
+        width: 100%;
+      }
+
+      .user-email {
+        max-width: 220px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <div class="header-inner">
+
+      <a class="brand" href="<%= root_path %>">
+        <div class="brand-icon">🎓</div>
+        <div>Edu<span>Manage</span></div>
+      </a>
+
+      <nav class="header-nav">
+
+        <% if logged_in? %>
+
+          <%= link_to "Dashboard", students_path, class: "nav-link" %>
+
+          <%= link_to "Students", students_path, class: "nav-link" %>
+
+          <%= link_to "+ Add Student", new_student_path,
+              class: "nav-link nav-add" %>
+
+          <div class="user-profile">
+            <div class="user-avatar">
+              <%= current_user.email.to_s.first&.upcase || "A" %>
+            </div>
+
+            <span class="user-email">
+              <%= current_user.email %>
+            </span>
+          </div>
+
+          <%= button_to "Log out", logout_path,
+              method: :delete,
+              class: "logout-btn",
+              form: { class: "logout-form",
+              data: {
+                      turbo_confirm: "Are you sure you want to logout?"
+                    }
+              } %>
+
+        <% else %>
+
+          <%= link_to "Home", root_path, class: "nav-link" %>
+
+          <%= link_to "Log in", login_path, class: "nav-link" %>
+
+          <%= link_to "Sign up", signup_path,
+              class: "nav-link nav-add" %>
+
+        <% end %>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <% if notice.present? %>
+      <div class="flash notice">
+        ✓ &nbsp; <%= notice %>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="flash alert">
+        ⚠ &nbsp; <%= alert %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <%= Date.current.year %> <strong>EduManage</strong>. All rights reserved.</span>
+      <span>Designed with ❤️ | Ruby on Rails</span>
+    </div>
+  </footer>
+
+</body>
+</html>

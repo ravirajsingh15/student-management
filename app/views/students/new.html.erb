@@ -1,0 +1,5 @@
+<% content_for(:title, "Add student") %>
+
+<h1>Add student</h1>
+<%= render "form", student: @student %>
+<p class="hint"><%= link_to "Back to students", students_path %></p>

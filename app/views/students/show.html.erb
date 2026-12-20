@@ -1,0 +1,18 @@
+<% content_for(:title, @student.name) %>
+
+<h1><%= @student.name %></h1>
+
+<dl class="details">
+  <dt>Email</dt>
+  <dd><%= @student.email %></dd>
+  <dt>Phone</dt>
+  <dd><%= @student.phone %></dd>
+  <dt>Course</dt>
+  <dd><%= @student.course %></dd>
+</dl>
+
+<p class="actions-row">
+  <%= link_to "Edit", edit_student_path(@student), class: "button" %>
+  <%= link_to "Back to students", students_path %>
+  <%= button_to "Delete", @student, method: :delete, class: "link-button danger", form: { data: { turbo_confirm: "Delete this student?" } } %>
+</p>
